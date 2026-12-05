@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RIFT — Blocky Browser Worlds &amp; 3D Game Arcade</title>
+    <meta
+      name="description"
+      content="Three worlds. Your next adventure. Chop timber in Timberfall, clean ocean reefs in Tide & Salvage, or farm in Crop Harvester Simulator — right in your browser with zero installs."
+    />
+    <meta
+      name="keywords"
+      content="RIFT games, blocky browser games, Timberfall, Tide and Salvage, Crop Harvester Simulator, Every Last Grain, Three.js games, indie game portal"
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="theme-color" content="#06070b" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RIFT" />
+    <meta property="og:title" content="RIFT — Three Worlds. Your Next Adventure." />
+    <meta
+      property="og:description"
+      content="Good things come in blocks. Chop timber, clean the tides, or bring in the harvest directly in your browser."
+    />
+    <meta property="og:image" content="/og-image.svg" />
+    <meta property="og:image:type" content="image/svg+xml" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="RIFT — Blocky Browser Worlds" />
+    <meta
+      name="twitter:description"
+      content="Small worlds. Satisfying adventures. Play directly in your browser or publish your own blocky world."
+    />
+    <meta name="twitter:image" content="/og-image.svg" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "RIFT — Blocky Browser Worlds",
+        "description": "Explore three blocky 3D browser games — Timberfall, Tide & Salvage, and Crop Harvester Simulator — and publish new worlds.",
+        "hasPart": [
+          {
+            "@type": "VideoGame",
+            "name": "Timberfall",
+            "genre": "Forest / Lumberjack",
+            "url": "https://timberfall.onrender.com/",
+            "gamePlatform": "Web Browser"
+          },
+          {
+            "@type": "VideoGame",
+            "name": "Tide & Salvage",
+            "genre": "Ocean / Cleanup",
+            "url": "https://tide-and-salvage.onrender.com/",
+            "gamePlatform": "Web Browser"
+          },
+          {
+            "@type": "VideoGame",
+            "name": "Crop Harvester Simulator",
+            "genre": "Farmland / Simulator",
+            "url": "https://crop-harvester-simulator.onrender.com/",
+            "gamePlatform": "Web Browser"
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-[#06070b] text-zinc-100 antialiased selection:bg-emerald-400/30 selection:text-emerald-100">
+    <div id="root"></div>
+    <noscript>
+      <section style="padding: 2rem; max-width: 48rem; margin: 0 auto; font-family: system-ui, sans-serif; color: #f4f4f5; background: #06070b;">
+        <h1>RIFT — Blocky Browser Worlds</h1>
+        <p>Three worlds. Your next adventure. Good things come in blocks.</p>
+        <ul>
+          <li><a href="https://timberfall.onrender.com/">Timberfall (Forest / Lumberjack)</a></li>
+          <li><a href="https://tide-and-salvage.onrender.com/">Tide &amp; Salvage (Ocean / Cleanup)</a></li>
+          <li><a href="https://crop-harvester-simulator.onrender.com/">Crop Harvester Simulator (Farmland / Simulator)</a></li>
+        </ul>
+      </section>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

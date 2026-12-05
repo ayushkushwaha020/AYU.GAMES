@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#06070b" />
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#grid)" />
+  <polygon points="940,140 1070,210 940,280 810,210" fill="#34d399" opacity="0.9" />
+  <polygon points="810,210 940,280 940,420 810,350" fill="#0ea5e9" opacity="0.9" />
+  <polygon points="1070,210 1070,350 940,420 940,280" fill="#f59e0b" opacity="0.9" />
+  <text x="90" y="160" fill="#a1a1aa" font-family="monospace" font-size="22" letter-spacing="6">BLOCK BY BLOCK</text>
+  <text x="90" y="275" fill="#fafafa" font-family="system-ui, sans-serif" font-weight="800" font-size="82">RIFT</text>
+  <text x="90" y="345" fill="#e4e4e7" font-family="system-ui, sans-serif" font-weight="700" font-size="38">THREE WORLDS. YOUR NEXT ADVENTURE.</text>
+  <text x="90" y="405" fill="#a1a1aa" font-family="system-ui, sans-serif" font-size="24">Chop timber, clean the tides, or bring in the harvest.</text>
+  <text x="90" y="510" fill="#34d399" font-family="monospace" font-size="20" letter-spacing="4">RIFT / BLOCKY BROWSER WORLDS</text>
+</svg>

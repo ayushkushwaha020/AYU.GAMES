@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/biomeartwork.tsx","./src/components/gamecard.tsx","./src/components/lanyardpass.tsx","./src/components/postgamemodal.tsx","./src/data/games.ts","./src/types/game.ts","./src/utils/catalogstorage.ts"],"version":"5.8.3"}
