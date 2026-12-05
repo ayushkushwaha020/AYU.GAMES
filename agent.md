@@ -4,7 +4,8 @@
 
 ## 1. Repository & Contact Metadata
 - **Project Name:** RIFT — Blocky Browser Worlds & Game Showcase Portal
-- **GitHub Repository:** *(Not yet created — create at `https://github.com/new` and add `origin` remote)*
+- **GitHub Repository:** `https://github.com/ayushkushwaha020/AYU.GAMES`
+- **Remote (`origin`):** `https://github.com/ayushkushwaha020/AYU.GAMES.git`
 - **Active Branch:** `main`
 - **Owner / Maintainer Contact:** `Ayush Kushwaha <ayushkush880@gmail.com>`
 - **Local Workspace Path:** `F:\anti gravity\rift`
