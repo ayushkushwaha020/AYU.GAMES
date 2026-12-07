@@ -5,6 +5,8 @@ import { ArrowUpRight, Plus, RefreshCw, Sparkles } from 'lucide-react';
 
 interface LanyardPassProps {
   games: GameEntry[];
+  warmedCount?: number;
+  badgeCount?: number;
   onPostGame: () => void;
 }
 
@@ -24,7 +26,12 @@ interface PhysicsState {
   lastClientY: number;
 }
 
-export const LanyardPass: React.FC<LanyardPassProps> = ({ games, onPostGame }) => {
+export const LanyardPass: React.FC<LanyardPassProps> = ({
+  games,
+  warmedCount = 0,
+  badgeCount = 0,
+  onPostGame,
+}) => {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const cardWrapRef = useRef<HTMLDivElement | null>(null);
   const strapPathRef = useRef<SVGPathElement | null>(null);
@@ -166,7 +173,7 @@ export const LanyardPass: React.FC<LanyardPassProps> = ({ games, onPostGame }) =
     setFlipped((f) => !f);
   };
 
-  const featured = games.slice(0, 3);
+  const featured = games.slice(0, 5);
 
   return (
     <div
@@ -236,7 +243,7 @@ export const LanyardPass: React.FC<LanyardPassProps> = ({ games, onPostGame }) =
           style={{
             transform: `rotateX(${hoverTilt.rx}deg) rotateY(${(flipped ? 180 : 0) + hoverTilt.ry}deg)`,
           }}
-          className="preserve-3d relative -mt-0.5 h-[338px] w-full transition-transform duration-500 ease-out"
+          className="preserve-3d relative -mt-0.5 h-[366px] w-full transition-transform duration-500 ease-out"
         >
           {/* FRONT PASS FACE */}
           <div className="backface-hidden absolute inset-0 overflow-hidden rounded-2xl border border-zinc-700/80 bg-[#0d1017] p-5 shadow-[0_28px_70px_-15px_rgba(0,0,0,0.9)]">
@@ -263,7 +270,9 @@ export const LanyardPass: React.FC<LanyardPassProps> = ({ games, onPostGame }) =
               </div>
               <span className="font-mono-tech inline-flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
-                LIVE ACCESS
+                {warmedCount >= games.length && games.length > 0
+                  ? 'ALL HOT'
+                  : `WARMING ${warmedCount}/${games.length}`}
               </span>
             </div>
 
@@ -282,20 +291,20 @@ export const LanyardPass: React.FC<LanyardPassProps> = ({ games, onPostGame }) =
             </div>
 
             {/* Quick World Links inside Pass */}
-            <div className="mt-3.5 space-y-1.5">
+            <div className="mt-2.5 space-y-1">
               {featured.map((g, idx) => (
                 <a
                   key={g.id}
                   href={g.playUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between rounded-lg border border-zinc-800/90 bg-zinc-900/75 px-2.5 py-1.5 text-xs transition hover:border-zinc-600 hover:bg-zinc-800/90"
+                  className="group flex items-center justify-between rounded-lg border border-zinc-800/90 bg-zinc-900/75 px-2.5 py-1 text-[11px] transition hover:border-zinc-600 hover:bg-zinc-800/90"
                 >
                   <span className="flex items-center gap-2 font-medium text-zinc-200 group-hover:text-white">
                     <span className="font-mono-tech text-[10px] text-zinc-500">
                       0{idx + 1}
                     </span>
-                    <span className="truncate max-w-[160px]">{g.title}</span>
+                    <span className="max-w-[168px] truncate">{g.title}</span>
                   </span>
                   <ArrowUpRight className="h-3.5 w-3.5 text-zinc-500 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-emerald-400" />
                 </a>
@@ -338,8 +347,10 @@ export const LanyardPass: React.FC<LanyardPassProps> = ({ games, onPostGame }) =
 
               <div className="mt-4 grid grid-cols-2 gap-2">
                 <div className="rounded-lg border border-zinc-800 bg-zinc-900/70 p-2">
-                  <div className="font-mono-tech text-[9px] text-zinc-500">RUNTIME</div>
-                  <div className="mt-0.5 text-xs font-bold text-zinc-100">NO INSTALLS</div>
+                  <div className="font-mono-tech text-[9px] text-zinc-500">STUDIO BADGES</div>
+                  <div className="mt-0.5 text-xs font-bold text-amber-300">
+                    {badgeCount} UNLOCKED
+                  </div>
                 </div>
                 <div className="rounded-lg border border-zinc-800 bg-zinc-900/70 p-2">
                   <div className="font-mono-tech text-[9px] text-zinc-500">CATALOG</div>

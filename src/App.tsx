@@ -10,12 +10,20 @@ import {
   saveGamesCatalog,
 } from './utils/catalogStorage';
 import {
+  loadRiftTelemetry,
+  prewarmWorlds,
+  RIFT_TELEMETRY_KEY,
+  RiftGameRecord,
+} from './utils/prewarmWorlds';
+import {
   ArrowDown,
   Blocks,
   Gamepad2,
   Plus,
   Search,
   Settings2,
+  Trophy,
+  Zap,
 } from 'lucide-react';
 
 export function App() {
@@ -25,10 +33,37 @@ export function App() {
   const [manageMode, setManageMode] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [editingGame, setEditingGame] = useState<GameEntry | null>(null);
+  const [warmedIds, setWarmedIds] = useState<string[]>([]);
+  const [telemetry, setTelemetry] = useState<Record<string, RiftGameRecord>>(() =>
+    loadRiftTelemetry(),
+  );
 
   useEffect(() => {
     saveGamesCatalog(games);
   }, [games]);
+
+  useEffect(() => {
+    return prewarmWorlds(games, setWarmedIds);
+  }, [games]);
+
+  useEffect(() => {
+    const refresh = () => setTelemetry(loadRiftTelemetry());
+    const onStorage = (e: StorageEvent) => {
+      if (!e.key || e.key === RIFT_TELEMETRY_KEY) refresh();
+    };
+    window.addEventListener('storage', onStorage);
+    window.addEventListener('focus', refresh);
+    return () => {
+      window.removeEventListener('storage', onStorage);
+      window.removeEventListener('focus', refresh);
+    };
+  }, []);
+
+  const telemetryList = useMemo(() => Object.values(telemetry), [telemetry]);
+  const totalBadges = useMemo(
+    () => telemetryList.reduce((acc, r) => acc + (r.badges?.length || 0), 0),
+    [telemetryList],
+  );
 
   const biomeTabs = useMemo(() => {
     const unique = Array.from(new Set(games.map((g) => g.biomeTag)));
@@ -144,7 +179,7 @@ export function App() {
               </div>
 
               <h1 className="mt-5 text-4xl font-black tracking-tight text-white sm:text-6xl sm:leading-[1.02]">
-                THREE WORLDS.{' '}
+                FIVE WORLDS.{' '}
                 <span className="bg-gradient-to-r from-emerald-300 via-sky-300 to-amber-300 bg-clip-text text-transparent">
                   YOUR NEXT ADVENTURE.
                 </span>
@@ -155,8 +190,8 @@ export function App() {
               </p>
 
               <p className="mt-3 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
-                Chop timber, clean the tides, or bring in the harvest. Explore three
-                blocky worlds, right in your browser.
+                Chop timber, clean the tides, bring in the harvest, defend the bastion, or
+                mine deep crystal seams — pre-warmed and ready in your browser.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
@@ -181,26 +216,79 @@ export function App() {
 
             {/* Interactive Lanyard Badge */}
             <div className="lg:col-span-5">
-              <LanyardPass games={games} onPostGame={handleOpenCreate} />
+              <LanyardPass
+                games={games}
+                warmedCount={warmedIds.length}
+                badgeCount={totalBadges}
+                onPostGame={handleOpenCreate}
+              />
             </div>
           </div>
         </section>
 
-        {/* Curiosity Strip */}
-        <section className="border-y border-zinc-800/80 bg-[#090b10]/85 py-8">
-          <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-5 sm:flex-row sm:items-center sm:px-8">
-            <div>
-              <p className="font-mono-tech text-xs font-semibold tracking-[0.2em] text-zinc-400 uppercase">
-                NO INSTALLS. JUST A LITTLE CURIOSITY.
-              </p>
-              <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-white">
-                Pick a world. Make it yours.
-              </h2>
+        {/* Curiosity + Prewarm + Telemetry Strip */}
+        <section className="border-y border-zinc-800/80 bg-[#090b10]/85 py-7">
+          <div className="mx-auto max-w-6xl px-5 sm:px-8">
+            <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+              <div>
+                <p className="font-mono-tech text-xs font-semibold tracking-[0.2em] text-zinc-400 uppercase">
+                  NO INSTALLS. JUST A LITTLE CURIOSITY.
+                </p>
+                <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-white">
+                  Pick a world. Make it yours.
+                </h2>
+              </div>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <div className="font-mono-tech flex items-center gap-2 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-3.5 py-2 text-xs text-emerald-300">
+                  <Zap className="h-3.5 w-3.5 animate-pulse" />
+                  <span>
+                    {warmedIds.length >= games.length && games.length > 0
+                      ? `${games.length}/${games.length} WORLDS HOT & READY`
+                      : `PRE-LOADING ${warmedIds.length}/${games.length} WORLDS`}
+                  </span>
+                </div>
+                <div className="font-mono-tech flex items-center gap-2 rounded-xl border border-zinc-800 bg-zinc-950 px-3.5 py-2 text-xs text-zinc-300">
+                  <Gamepad2 className="h-4 w-4 text-emerald-400" />
+                  <span>WEBGL INSTANT PLAY</span>
+                </div>
+              </div>
             </div>
-            <div className="font-mono-tech flex items-center gap-2 rounded-xl border border-zinc-800 bg-zinc-950 px-3.5 py-2 text-xs text-zinc-300">
-              <Gamepad2 className="h-4 w-4 text-emerald-400" />
-              <span>WEBGL INSTANT PLAY</span>
-            </div>
+
+            {telemetryList.length > 0 && (
+              <div className="mt-5 grid grid-cols-1 gap-3 border-t border-zinc-800/80 pt-5 sm:grid-cols-2 lg:grid-cols-5">
+                {telemetryList.map((rec) => (
+                  <div
+                    key={rec.gameId}
+                    className="rounded-xl border border-zinc-800/90 bg-zinc-950/90 px-3.5 py-2.5"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="truncate text-xs font-bold text-white">{rec.title}</span>
+                      <span className="font-mono-tech text-[10px] text-amber-300">
+                        Z{rec.bestMilestone}
+                      </span>
+                    </div>
+                    <div className="mt-1 flex items-center justify-between text-[11px] text-zinc-400">
+                      <span>
+                        {rec.scoreLabel}: <strong className="text-emerald-300">{rec.scoreValue}</strong>
+                      </span>
+                      {rec.bestRunSec !== null && (
+                        <span className="font-mono-tech text-[10px] text-sky-300">
+                          {rec.bestRunSec}s PB
+                        </span>
+                      )}
+                    </div>
+                    {rec.badges.length > 0 && (
+                      <div className="mt-1.5 flex flex-wrap items-center gap-1">
+                        <Trophy className="h-3 w-3 shrink-0 text-amber-400" />
+                        <span className="truncate text-[10px] text-amber-200/90">
+                          {rec.badges.join(' • ')}
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </section>
 

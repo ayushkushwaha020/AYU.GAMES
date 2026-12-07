@@ -106,7 +106,21 @@ export function loadGamesCatalog(): GameEntry[] {
     const clean = parsed
       .map(sanitizeGameEntry)
       .filter((entry): entry is GameEntry => entry !== null);
-    return clean.length > 0 ? clean : DEFAULT_GAMES;
+    if (clean.length === 0) return DEFAULT_GAMES;
+
+    // Ensure newly added official RIFT built-in worlds always appear for returning users
+    const byId = new Map<string, GameEntry>(clean.map((g) => [g.id, g]));
+    for (const def of DEFAULT_GAMES) {
+      if (!byId.has(def.id)) {
+        clean.push(def);
+      } else {
+        const idx = clean.findIndex((g) => g.id === def.id);
+        if (idx >= 0 && clean[idx].isBuiltIn) {
+          clean[idx] = { ...def, coverImage: clean[idx].coverImage ?? def.coverImage };
+        }
+      }
+    }
+    return clean;
   } catch {
     return DEFAULT_GAMES;
   }

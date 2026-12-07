@@ -14,9 +14,10 @@
 ---
 
 ## 2. Commit History & Count
-- **Total Commits:** `1`
+- **Total Commits:** `2`
 - **Recorded History:**
-  1. `HEAD` (`feat: initialize RIFT blocky browser worlds portal with Lanyard pass and game publisher`) | `2026-12-05` | `Ayush Kushwaha <ayushkush880@gmail.com>` | Initial build of the dark-mode **RIFT** showcase matching Framer copy, interactive spring-physics **RIFT Studio Lanyard Pass**, animated blocky Canvas biomes for **Timberfall**, **Tide & Salvage**, and **Crop Harvester Simulator**, and the **Post Game** modal (`localStorage` + `src/data/games.ts` / JSON export), plus full SEO metadata & Render static blueprint.
+  1. `83f...` (`feat: initialize RIFT blocky browser worlds portal with Lanyard pass and game publisher`) | `2026-12-05` | `Ayush Kushwaha <ayushkush880@gmail.com>` | Initial build of the dark-mode **RIFT** showcase, interactive spring-physics **RIFT Studio Lanyard Pass**, animated blocky Canvas biomes for **Timberfall**, **Tide & Salvage**, and **Crop Harvester Simulator**, and the **Post Game** modal.
+  2. `HEAD` (`feat: add HexaBastion & Deep Vein, background prewarm, and Studio Trophy telemetry`) | `2026-12-07` | `Ayush Kushwaha <ayushkush880@gmail.com>` | Added **HexaBastion** and **Deep Vein** (`5` built-in worlds), `<link rel="preconnect">` + silent background dyno warmup & prefetch (`src/utils/prewarmWorlds.ts`) so visitors launch with zero wait after ~1 minute on-site, plus cross-game **RIFT Studio Badges** and personal best speedrun/milestone telemetry (`rift_studio_telemetry_v1`).
 
 ---
 
@@ -38,7 +39,8 @@ npm run build
 ## 5. Architecture & File Map
 - `index.html`, `public/favicon.svg`, `public/og-image.svg`, `public/robots.txt` — SEO metadata, Open Graph + Twitter cards, JSON-LD `CollectionPage` + `VideoGame` schema, SVG icons/banner, and `<noscript>` directory.
 - `src/types/game.ts` — `GameTheme`, `GameStatus`, `GameEntry`, and `ThemePalette` contracts.
-- `src/data/games.ts` — `THEME_PALETTES` (`forest`, `ocean`, `farmland`, `volcanic`, `cyber`, `alpine`) and preloaded `DEFAULT_GAMES` (`Timberfall`, `Tide & Salvage`, `Crop Harvester Simulator`).
+- `src/data/games.ts` — `THEME_PALETTES` (`forest`, `ocean`, `farmland`, `volcanic`, `cyber`, `alpine`) and preloaded `DEFAULT_GAMES` (`Timberfall`, `Tide & Salvage`, `Crop Harvester Simulator`, `HexaBastion`, `Deep Vein`).
+- `src/utils/prewarmWorlds.ts` — Non-blocking background preconnect/prefetch/no-cors warm-up pings (`prewarmWorlds`) for all 5 Render worlds plus cross-game achievement & speedrun telemetry reader (`loadRiftTelemetry`).
 - `src/utils/catalogStorage.ts` — URL/image sanitization (`sanitizeHttpUrl`, `sanitizeCoverUrl`), client-side canvas cover compression (`compressCoverImage`), `localStorage` catalog persistence (`rift_games_catalog_v1`), JSON import/export, and `src/data/games.ts` code snippet generator (`buildGamesTsSnippet`).
 - `src/components/LanyardPass.tsx` — Spring-damper pendulum physics Lanyard Studio Pass with pointer drag/throw inertia, dynamic SVG braided strap, holographic sheen, and double-sided 3D flip.
 - `src/components/BiomeArtwork.tsx` — Animated 2D voxel diorama canvas renderer (or sanitized custom cover art).
