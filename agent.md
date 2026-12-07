@@ -14,10 +14,11 @@
 ---
 
 ## 2. Commit History & Count
-- **Total Commits:** `2`
+- **Total Commits:** `3`
 - **Recorded History:**
   1. `83f...` (`feat: initialize RIFT blocky browser worlds portal with Lanyard pass and game publisher`) | `2026-12-05` | `Ayush Kushwaha <ayushkush880@gmail.com>` | Initial build of the dark-mode **RIFT** showcase, interactive spring-physics **RIFT Studio Lanyard Pass**, animated blocky Canvas biomes for **Timberfall**, **Tide & Salvage**, and **Crop Harvester Simulator**, and the **Post Game** modal.
-  2. `HEAD` (`feat: add HexaBastion & Deep Vein, background prewarm, and Studio Trophy telemetry`) | `2026-12-07` | `Ayush Kushwaha <ayushkush880@gmail.com>` | Added **HexaBastion** and **Deep Vein** (`5` built-in worlds), `<link rel="preconnect">` + silent background dyno warmup & prefetch (`src/utils/prewarmWorlds.ts`) so visitors launch with zero wait after ~1 minute on-site, plus cross-game **RIFT Studio Badges** and personal best speedrun/milestone telemetry (`rift_studio_telemetry_v1`).
+  2. `e6705ae` (`feat: add HexaBastion & Deep Vein, background prewarm, and Studio Trophy telemetry`) | `2026-12-07` | `Ayush Kushwaha <ayushkush880@gmail.com>` | Added **HexaBastion** and **Deep Vein** (`5` built-in worlds), `<link rel="preconnect">` + silent background dyno warmup & prefetch (`src/utils/prewarmWorlds.ts`), plus cross-game **RIFT Studio Badges** and personal best speedrun telemetry.
+  3. `HEAD` (`fix: update HexaBastion live Render URL to scaffold-hexabastion.onrender.com`) | `2026-12-07` | `Ayush Kushwaha <ayushkush880@gmail.com>` | Pointed **HexaBastion** links and prewarm/preconnect hints to `https://scaffold-hexabastion.onrender.com/`.
 
 ---
 

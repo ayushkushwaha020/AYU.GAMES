@@ -109,7 +109,7 @@ export const DEFAULT_GAMES: GameEntry[] = [
     biomeTag: 'CITADEL',
     description:
       'Build voxel hex lanes, place siege turrets, and defend the Citadel Keep across escalating waves.',
-    playUrl: 'https://hexabastion.onrender.com/',
+    playUrl: 'https://scaffold-hexabastion.onrender.com/',
     repoUrl: 'https://github.com/ayushkushwaha020/Scaffold-HexaBastion',
     theme: 'cyber',
     status: 'READY TO PLAY',
